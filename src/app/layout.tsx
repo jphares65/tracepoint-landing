@@ -7,8 +7,7 @@ export const metadata: Metadata = {
     default: "TracePoint | Operational Management. Verified Readiness.",
     template: "%s | TracePoint",
   },
-  description:
-    "Operational management and readiness software for law enforcement agencies. Connect people, training, equipment, armory, range, and fleet workflows.",
+  description: "The unified operational management platform for law enforcement.",
   applicationName: "TracePoint",
   keywords: [
     "law enforcement operations software",
@@ -21,16 +20,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: "TracePoint | Operational Management. Verified Readiness.",
-    description:
-      "A connected operational management platform built for law enforcement.",
+    description: "The unified operational management platform for law enforcement.",
     siteName: "TracePoint",
     type: "website",
+    images: ["/brand/TracePoint_Logo_Final_Larger_Descriptor.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "TracePoint | Operational Management. Verified Readiness.",
-    description:
-      "Operational management and readiness software for law enforcement agencies.",
+    description: "The unified operational management platform for law enforcement.",
   },
 };
 

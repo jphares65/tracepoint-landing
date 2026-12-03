@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand-lockup";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -22,16 +22,15 @@ const demoUrl = "mailto:contact@tracepointhq.com?subject=TracePoint%20Demo%20Req
 
 export const metadata: Metadata = {
   title: { absolute: "TracePoint | Operational Management. Verified Readiness." },
-  description:
-    "Operational management and readiness software for law enforcement. Connect people, training, equipment, armory, range, and fleet workflows in one agency platform.",
+  description: "The unified operational management platform for law enforcement.",
   alternates: { canonical: "https://tracepointhq.com/" },
   openGraph: {
     title: "TracePoint | Operational Management. Verified Readiness.",
-    description:
-      "A connected operational management platform built for law enforcement.",
+    description: "The unified operational management platform for law enforcement.",
     siteName: "TracePoint",
     type: "website",
     url: "https://tracepointhq.com/",
+    images: ["/brand/TracePoint_Logo_Final_Larger_Descriptor.png"],
   },
 };
 
@@ -79,18 +78,6 @@ const stages = [
   { label: "Verify", note: "Requirements and condition", icon: BadgeCheck },
   { label: "Act", note: "Follow-up with ownership", icon: ArrowDownRight },
 ];
-
-function BrandLockup({ footer = false }: { footer?: boolean }) {
-  return (
-    <Link className={`brand-lockup${footer ? " brand-lockup-footer" : ""}`} href="/" aria-label="TracePoint home">
-      <span className="brand-art" aria-hidden="true">
-        <Image src="/tracepoint-logo.png" alt="" width={505} height={145} priority={!footer} />
-        <span className="legacy-tagline-cover" />
-      </span>
-      <span className="brand-tagline">Operational Management. Verified Readiness.</span>
-    </Link>
-  );
-}
 
 function WorkflowGraphic() {
   return (
@@ -250,7 +237,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="site-footer">
-        <div className="section-shell footer-top"><BrandLockup footer /><p>Operational management for law enforcement.<br />Built for accountability. Designed for readiness.</p><Link className="footer-contact" href={demoUrl}>Contact TracePoint <ArrowRight size={14} aria-hidden="true" /></Link></div>
+        <div className="section-shell footer-top"><BrandLockup footer /><p>The unified operational management platform for law enforcement.</p><Link className="footer-contact" href={demoUrl}>Contact TracePoint <ArrowRight size={14} aria-hidden="true" /></Link></div>
         <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} TracePoint</span><span>Operational Management. Verified Readiness.</span><Link href={signInUrl}>Agency sign in</Link></div>
       </footer>
     </>
