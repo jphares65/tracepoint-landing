@@ -2,239 +2,257 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Activity,
+  ArrowDownRight,
   ArrowRight,
   BadgeCheck,
-  BellRing,
   Boxes,
-  Building2,
   CarFront,
-  CheckCircle2,
-  ChevronRight,
   ClipboardCheck,
-  FileBarChart,
-  Gauge,
-  Network,
-  Radio,
+  FileCheck2,
+  Menu,
+  RadioTower,
   ShieldCheck,
   Siren,
-  Users,
+  UsersRound,
   Wrench,
 } from "lucide-react";
 
+const signInUrl = "https://tracepoint-amber.vercel.app/login?next=%2F";
+const demoUrl = "mailto:contact@tracepointhq.com?subject=TracePoint%20Demo%20Request";
+
 export const metadata: Metadata = {
-  title: "TracePoint | Operational Readiness for Public Safety",
+  title: { absolute: "TracePoint | Operational Management. Verified Readiness." },
   description:
-    "Turn personnel, equipment, fleet, training, and accountability records into clear operational readiness for every level of your agency.",
+    "Operational management and readiness software for law enforcement. Connect people, training, equipment, armory, range, and fleet workflows in one agency platform.",
+  alternates: { canonical: "https://tracepointhq.com/" },
+  openGraph: {
+    title: "TracePoint | Operational Management. Verified Readiness.",
+    description:
+      "A connected operational management platform built for law enforcement.",
+    siteName: "TracePoint",
+    type: "website",
+    url: "https://tracepointhq.com/",
+  },
 };
 
-const readiness = [
+const modules = [
   {
-    icon: Users,
-    label: "People",
-    title: "Know who is ready for duty.",
-    body: "Bring training, certifications, qualifications, assignments, and expiring requirements into one current view.",
-    accent: "text-blue-300",
-    glow: "bg-blue-500/10",
-  },
-  {
-    icon: Boxes,
-    label: "Equipment",
-    title: "Track custody and condition.",
-    body: "Manage inventory, officer and vehicle assignments, inspections, expirations, and readiness exceptions.",
-    accent: "text-cyan-300",
-    glow: "bg-cyan-500/10",
-  },
-  {
-    icon: CarFront,
-    label: "Fleet",
-    title: "Keep vehicles mission-capable.",
-    body: "Connect inspections, maintenance, work orders, documents, and installed equipment to each vehicle.",
-    accent: "text-emerald-300",
-    glow: "bg-emerald-500/10",
-  },
-];
-
-const capabilities = [
-  {
-    icon: BadgeCheck,
-    title: "Training & certifications",
-    body: "See current, due-soon, expired, and missing requirements by officer, unit, or department.",
+    icon: UsersRound,
+    number: "01",
+    title: "People & qualifications",
+    body: "Keep training, credentials, qualifications, and expiring requirements connected to the people who need them.",
   },
   {
     icon: ShieldCheck,
-    title: "Armory & range operations",
-    body: "Manage firearms, ammunition, inspections, qualifications, and complete Digital Range Packets.",
+    number: "02",
+    title: "Armory & range",
+    body: "Manage firearms, ammunition, inspections, range qualifications, and digital range workflows.",
   },
   {
     icon: Boxes,
+    number: "03",
     title: "Equipment accountability",
-    body: "Track inventory, assignments, service status, inspections, and the history behind every handoff.",
+    body: "See inventory, assignment, service condition, inspection history, and the record behind each handoff.",
   },
   {
     icon: CarFront,
-    title: "Fleet management",
-    body: "Coordinate vehicle readiness, inspections, maintenance, work orders, documents, and vehicle equipment.",
+    number: "04",
+    title: "Fleet readiness",
+    body: "Connect vehicle inspections, maintenance, work orders, documents, and installed equipment.",
   },
   {
-    icon: BellRing,
-    title: "Officer Inbox",
-    body: "Bring approvals, deadlines, deficiencies, and follow-up actions into a focused personal queue.",
+    icon: ClipboardCheck,
+    number: "05",
+    title: "Daily operations",
+    body: "Bring approvals, due dates, notifications, and follow-up work into view across desktop and mobile access.",
   },
   {
-    icon: FileBarChart,
-    title: "Standards & reporting",
-    body: "Configure agency rules and permissions, import existing records, and produce useful operational reports.",
+    icon: FileCheck2,
+    number: "06",
+    title: "Reporting & standards",
+    body: "Give teams useful reports and a clearer view of operational records that support readiness.",
   },
 ];
 
-function StatusDot({ tone }: { tone: "good" | "warn" | "alert" }) {
-  const color = tone === "good" ? "bg-emerald-400" : tone === "warn" ? "bg-amber-400" : "bg-rose-400";
-  return <span className={`h-2 w-2 rounded-full ${color}`} aria-hidden="true" />;
+const stages = [
+  { label: "Record", note: "A person, vehicle, or asset", icon: Boxes },
+  { label: "Verify", note: "Requirements and condition", icon: BadgeCheck },
+  { label: "Act", note: "Follow-up with ownership", icon: ArrowDownRight },
+];
+
+function BrandLockup({ footer = false }: { footer?: boolean }) {
+  return (
+    <Link className={`brand-lockup${footer ? " brand-lockup-footer" : ""}`} href="/" aria-label="TracePoint home">
+      <span className="brand-art" aria-hidden="true">
+        <Image src="/tracepoint-logo.png" alt="" width={505} height={145} priority={!footer} />
+        <span className="legacy-tagline-cover" />
+      </span>
+      <span className="brand-tagline">Operational Management. Verified Readiness.</span>
+    </Link>
+  );
 }
 
-function CommandPreview() {
+function WorkflowGraphic() {
   return (
-    <div className="relative mx-auto w-full max-w-2xl" aria-label="Illustration of the TracePoint command readiness interface">
-      <div className="absolute -inset-8 rounded-full bg-blue-500/10 blur-3xl" />
-      <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-700/80 bg-slate-950 shadow-2xl shadow-black/50">
-        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3 sm:px-5">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-blue-600"><Activity size={16} /></span>
-            <div><p className="text-xs font-bold text-white">Command Readiness</p><p className="text-[9px] uppercase tracking-[0.18em] text-slate-500">Operational picture</p></div>
-          </div>
-          <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-emerald-300">Live records</span>
-        </div>
-        <div className="grid gap-2 p-3 sm:grid-cols-3 sm:p-4">
-          {[["Personnel", "Ready", "good"], ["Equipment", "3 actions", "warn"], ["Fleet", "1 exception", "alert"]].map(([label, value, tone]) => (
-            <div key={label} className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
-              <div className="flex items-center gap-2"><StatusDot tone={tone as "good" | "warn" | "alert"} /><span className="text-[10px] uppercase tracking-wider text-slate-500">{label}</span></div>
-              <p className="mt-2 text-sm font-bold text-slate-100">{value}</p>
-            </div>
-          ))}
-        </div>
-        <div className="grid gap-3 px-3 pb-3 sm:grid-cols-[1.35fr_0.65fr] sm:px-4 sm:pb-4">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-            <div className="flex items-center justify-between"><p className="text-xs font-semibold text-white">Readiness exceptions</p><p className="text-[9px] text-blue-300">View all</p></div>
-            <div className="mt-3 space-y-2">
-              {[["Certification renewal due", "Training", "warn"], ["Vehicle inspection follow-up", "Fleet", "alert"], ["Equipment reassignment complete", "Equipment", "good"]].map(([title, source, tone]) => (
-                <div key={title} className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2.5">
-                  <StatusDot tone={tone as "good" | "warn" | "alert"} />
-                  <div className="min-w-0 flex-1"><p className="truncate text-[11px] font-medium text-slate-200">{title}</p><p className="text-[9px] text-slate-600">{source}</p></div>
-                  <ChevronRight size={12} className="text-slate-600" />
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-            <p className="text-xs font-semibold text-white">Action queue</p>
-            <div className="mt-4 grid place-items-center"><div className="grid h-24 w-24 place-items-center rounded-full border-[9px] border-blue-500/20 border-t-blue-400"><div className="text-center"><p className="text-2xl font-bold text-white">6</p><p className="text-[8px] uppercase tracking-wider text-slate-500">Open</p></div></div></div>
-            <p className="mt-4 text-center text-[10px] leading-4 text-slate-500">Prioritized for the people responsible.</p>
-          </div>
-        </div>
+    <div className="workflow-graphic" role="img" aria-label="Illustration of connected people, training, armory, and fleet workflows around one operational readiness view">
+      <div className="graphic-topline">
+        <span className="graphic-mark"><Siren size={15} aria-hidden="true" /> OPERATIONS / READINESS</span>
+        <span className="graphic-live"><i aria-hidden="true" /> CONNECTED WORKFLOWS</span>
       </div>
+      <div className="graphic-center">
+        <div className="orbit orbit-one" />
+        <div className="orbit orbit-two" />
+        <div className="hub-card">
+          <div className="hub-icon"><RadioTower size={23} aria-hidden="true" /></div>
+          <span className="hub-label">ONE AGENCY VIEW</span>
+          <strong>Operational<br />readiness</strong>
+          <span className="hub-caption">People · assets · accountability</span>
+        </div>
+        <span className="orbit-node node-a"><UsersRound size={17} aria-hidden="true" /><span>PEOPLE</span></span>
+        <span className="orbit-node node-b"><Wrench size={17} aria-hidden="true" /><span>FLEET</span></span>
+        <span className="orbit-node node-c"><ShieldCheck size={17} aria-hidden="true" /><span>ARMORY</span></span>
+        <span className="orbit-node node-d"><ClipboardCheck size={17} aria-hidden="true" /><span>TRAINING</span></span>
+      </div>
+      <div className="graphic-footer"><span>CONNECTED BY RECORDS</span><span>DESIGNED FOR ACCOUNTABILITY</span></div>
     </div>
   );
 }
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#070b12] text-slate-100 selection:bg-blue-500/30">
-      <a href="#main-content" className="sr-only z-50 rounded bg-white px-4 py-2 text-slate-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
-
-      <header className="relative z-20 border-b border-white/5 bg-[#070b12]/85 backdrop-blur-xl">
-        <nav aria-label="Primary navigation" className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" aria-label="TracePoint home">
-            <Image src="/tracepoint-logo.png" alt="TracePoint" width={220} height={55} priority className="h-auto w-36 sm:w-52" />
-          </Link>
-          <div className="hidden items-center gap-7 md:flex">
-            <a href="#readiness" className="text-sm text-slate-400 transition hover:text-white">Readiness</a>
-            <a href="#capabilities" className="text-sm text-slate-400 transition hover:text-white">Capabilities</a>
-            <a href="#integrations" className="text-sm text-slate-400 transition hover:text-white">Integrations</a>
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="site-header">
+        <nav className="nav-shell" aria-label="Primary navigation">
+          <BrandLockup />
+          <div className="nav-links">
+            <a href="#platform">Platform</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#readiness">Readiness</a>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="https://tracepoint-amber.vercel.app/login?next=%2F" className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-300 transition hover:text-white sm:block">Sign in</Link>
-            <a href="#demo" className="rounded-xl bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300 sm:px-5"><span className="sm:hidden">Demo</span><span className="hidden sm:inline">Request a Demo</span></a>
+          <div className="nav-actions">
+            <Link className="sign-in-link" href={signInUrl}>Agency sign in</Link>
+            <Link className="button button-primary button-small" href={demoUrl}>Request a demo <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
+          <details className="mobile-menu">
+            <summary aria-label="Open navigation menu"><Menu size={22} aria-hidden="true" /></summary>
+            <div className="mobile-menu-panel"><a href="#platform">Platform</a><a href="#how-it-works">How it works</a><a href="#readiness">Readiness</a><Link href={signInUrl}>Agency sign in</Link></div>
+          </details>
         </nav>
       </header>
 
-      <div id="main-content">
-        <section className="relative border-b border-white/5">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_15%,rgba(37,99,235,0.18),transparent_28%),radial-gradient(circle_at_85%_40%,rgba(14,165,233,0.10),transparent_30%)]" />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(51,65,85,0.10)_1px,transparent_1px),linear-gradient(90deg,rgba(51,65,85,0.10)_1px,transparent_1px)] bg-[size:56px_56px]" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.92fr_1.08fr] lg:py-32">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300"><Siren size={13} /> Public safety operational readiness</div>
-              <h1 className="mt-7 max-w-3xl text-4xl font-bold leading-[1.06] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.25rem]">Know what is ready. Act on what is not.</h1>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">TracePoint turns scattered personnel, vehicle, and equipment records into a clear operational picture—so officers, supervisors, and command staff can resolve readiness gaps before they affect the mission.</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="#demo" className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">Request a Demo <ArrowRight size={16} /></a>
-                <a href="#capabilities" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/50 px-6 py-3.5 text-sm font-bold text-slate-200 transition hover:border-slate-500 hover:bg-slate-900">Explore Capabilities <ChevronRight size={16} /></a>
+      <main id="main-content">
+        <section className="hero">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-shell">
+            <div className="hero-copy">
+              <p className="eyebrow"><span className="eyebrow-line" /> LAW ENFORCEMENT OPERATIONS</p>
+              <h1>Operational management.<br /><span>Verified readiness.</span></h1>
+              <p className="hero-description">Bring people, equipment, fleet, training, and accountability into one connected operational picture—built for the demands of law enforcement.</p>
+              <div className="hero-actions">
+                <Link className="button button-primary" href={demoUrl}>Request a demo <ArrowRight size={17} aria-hidden="true" /></Link>
+                <a className="button button-ghost" href="#platform">Explore the platform <span className="button-arrow">↓</span></a>
               </div>
-              <p className="mt-6 flex items-start gap-2 text-xs leading-5 text-slate-500"><CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-400" /> Built to complement the systems and policies your agency already relies on.</p>
+              <div className="field-note"><span className="note-rule" /><p>In operational use in New Jersey. Designed for law enforcement agencies nationwide.</p></div>
             </div>
-            <CommandPreview />
+            <WorkflowGraphic />
+          </div>
+          <div className="hero-base"><span>BUILT FOR THE REALITY OF THE SHIFT</span><span>01 — 06 / CONNECTED OPERATIONS</span></div>
+        </section>
+
+        <section className="proof-band" aria-label="Platform principles">
+          <div><span className="proof-icon"><ShieldCheck size={19} aria-hidden="true" /></span><span>Accountability<br /><strong>with context</strong></span></div>
+          <div><span className="proof-icon"><BadgeCheck size={19} aria-hidden="true" /></span><span>Readiness<br /><strong>you can verify</strong></span></div>
+          <div><span className="proof-icon"><RadioTower size={19} aria-hidden="true" /></span><span>Connected<br /><strong>operational records</strong></span></div>
+        </section>
+
+        <section className="intro-section" id="how-it-works">
+          <div className="section-shell intro-grid">
+            <div>
+              <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> THE TRACEPOINT APPROACH</p>
+              <h2>Readiness is built<br />in the daily work.</h2>
+            </div>
+            <div className="intro-copy">
+              <p>Records matter when they help people make the next operational decision. TracePoint connects the work of maintaining people, equipment, vehicles, and qualifications with the follow-up that keeps an agency ready.</p>
+              <p>One shared operational context gives officers, supervisors, and command staff clearer ownership of what is current, what needs attention, and what happens next.</p>
+            </div>
+          </div>
+          <div className="section-shell stages" aria-label="Operational readiness workflow">
+            {stages.map(({ label, note, icon: Icon }, index) => (
+              <div className="stage" key={label}>
+                <span className="stage-index">0{index + 1}</span>
+                <span className="stage-icon"><Icon size={19} aria-hidden="true" /></span>
+                <div><h3>{label}</h3><p>{note}</p></div>
+                {index < stages.length - 1 && <span className="stage-connector" aria-hidden="true">→</span>}
+              </div>
+            ))}
           </div>
         </section>
 
-        <section id="readiness" className="scroll-mt-20 py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-400">Readiness, not recordkeeping</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">One operational picture across your agency.</h2><p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg">A record can exist and still be incomplete, expired, overdue, or out of service. TracePoint connects those details to the people and resources they affect.</p></div>
-            <div className="mt-12 grid gap-4 lg:grid-cols-3">
-              {readiness.map(({ icon: Icon, label, title, body, accent, glow }) => (
-                <article key={label} className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/45 p-6 transition hover:-translate-y-1 hover:border-slate-700 sm:p-7">
-                  <div className={`absolute right-0 top-0 h-32 w-32 rounded-full ${glow} blur-3xl`} />
-                  <div className={`relative grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-slate-950 ${accent}`}><Icon size={21} /></div>
-                  <p className={`relative mt-6 text-xs font-bold uppercase tracking-[0.18em] ${accent}`}>{label}</p><h3 className="relative mt-2 text-xl font-bold text-white">{title}</h3><p className="relative mt-3 text-sm leading-6 text-slate-400">{body}</p>
+        <section className="platform-section" id="platform">
+          <div className="section-shell">
+            <div className="section-heading">
+              <div><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> THE PLATFORM</p><h2>Every part of readiness,<br /><span>connected to the next.</span></h2></div>
+              <p>TracePoint brings essential operational workflows together around the people and resources they support.</p>
+            </div>
+            <div className="module-grid">
+              {modules.map(({ icon: Icon, number, title, body }) => (
+                <article className="module-card" key={number}>
+                  <div className="module-card-top"><span className="module-icon"><Icon size={20} aria-hidden="true" /></span><span className="module-number">{number}</span></div>
+                  <h3>{title}</h3><p>{body}</p><span className="module-rule" />
                 </article>
               ))}
             </div>
+            <p className="capability-note">Capabilities and availability vary by agency and rollout. Ask us about the current platform experience for your department.</p>
           </div>
         </section>
 
-        <section id="capabilities" className="scroll-mt-20 border-y border-white/5 bg-slate-950/50 py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="grid gap-14 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-              <div className="lg:sticky lg:top-28"><p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-400">Connected operations</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">From the range to the motor pool.</h2><p className="mt-5 text-base leading-7 text-slate-400">Purpose-built workflows share one agency context, one permission model, and one accountability trail.</p></div>
-              <div className="grid gap-px overflow-hidden rounded-2xl border border-slate-800 bg-slate-800 sm:grid-cols-2">
-                {capabilities.map(({ icon: Icon, title, body }) => <article key={title} className="bg-[#0a101a] p-6 sm:p-7"><Icon size={21} className="text-blue-300" /><h3 className="mt-5 text-base font-bold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{body}</p></article>)}
-              </div>
+        <section className="readiness-section" id="readiness">
+          <div className="section-shell readiness-layout">
+            <div className="readiness-copy">
+              <p className="eyebrow"><span className="eyebrow-line" /> FROM OPERATIONS TO READINESS</p>
+              <h2>Make the status clear.<br /><span>Make the next step actionable.</span></h2>
+              <p>When records share context, teams spend less time reconciling separate lists and more time resolving the work in front of them. TracePoint supports practical accountability across the shift, the unit, and the agency.</p>
+              <Link className="text-link" href={demoUrl}>See how it fits your agency <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <div className="readiness-list">
+              <div><span>01</span><div><h3>Know what needs attention</h3><p>Bring due, expired, incomplete, and out-of-service records into view.</p></div></div>
+              <div><span>02</span><div><h3>Keep ownership visible</h3><p>Connect follow-up work to the people responsible for resolving it.</p></div></div>
+              <div><span>03</span><div><h3>Support confident decisions</h3><p>Give leaders operational context across personnel and resources.</p></div></div>
             </div>
           </div>
         </section>
 
-        <section className="py-20 sm:py-28">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
-            <div className="order-2 lg:order-1">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/55 p-4 shadow-2xl shadow-black/30 sm:p-6">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-4"><div><p className="text-sm font-bold text-white">Officer Inbox</p><p className="mt-1 text-[10px] text-slate-500">Actions across TracePoint</p></div><span className="rounded-full bg-rose-500/10 px-2.5 py-1 text-[9px] font-bold text-rose-300">2 priority</span></div>
-                <div className="mt-4 space-y-3">
-                  {[[ClipboardCheck, "Inspection follow-up", "Equipment", "Due today"], [BadgeCheck, "Certification renewal", "Training", "Due soon"], [Wrench, "Work order review", "Fleet", "Assigned"]].map(([Icon, title, source, status]) => { const ItemIcon = Icon as typeof ClipboardCheck; return <div key={String(title)} className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-500/10 text-blue-300"><ItemIcon size={17} /></span><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-white">{String(title)}</p><p className="mt-1 text-[9px] uppercase tracking-wider text-slate-600">{String(source)}</p></div><span className="text-[10px] font-medium text-slate-400">{String(status)}</span></div>; })}
-                </div>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2"><p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-400">From awareness to action</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">Give every level the view it needs.</h2><p className="mt-5 text-base leading-7 text-slate-400">Officers see their assignments and deadlines. Supervisors see exceptions that need follow-up. Command staff see department-wide readiness without assembling another spreadsheet.</p><div className="mt-7 space-y-4">{[[BellRing, "One queue for approvals, expirations, deficiencies, and assigned work"], [Gauge, "Command dashboards for readiness trends and operational exceptions"], [Building2, "Agency-defined standards, roles, permissions, and reporting"]].map(([Icon, text]) => { const ItemIcon = Icon as typeof BellRing; return <div key={String(text)} className="flex gap-3"><ItemIcon size={18} className="mt-0.5 shrink-0 text-blue-300" /><p className="text-sm leading-6 text-slate-300">{String(text)}</p></div>; })}</div></div>
+        <section className="systems-section" aria-labelledby="systems-title">
+          <div className="section-shell systems-layout">
+            <div><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> BUILT TO FIT YOUR OPERATION</p><h2 id="systems-title">Complements the systems your agency already relies on.</h2></div>
+            <p>TracePoint focuses on operational management and readiness workflows alongside your CAD/RMS and agency policies. It is designed to add shared context and accountability without replacing your core systems of record.</p>
           </div>
         </section>
 
-        <section id="integrations" className="scroll-mt-20 border-y border-blue-400/10 bg-blue-950/15 py-20 sm:py-24">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
-            <div><div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan-300"><Network size={15} /> Integration vision</div><h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">The readiness layer around your core systems.</h2><p className="mt-5 max-w-3xl text-base leading-7 text-slate-400">TracePoint is designed to complement—not replace—CAD/RMS and policy or accreditation platforms. Future integrations can make verified readiness available where operational decisions are made while preserving each system&apos;s role as a source of record.</p><p className="mt-5 rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs leading-5 text-amber-100/70"><strong className="font-semibold text-amber-200">Roadmap:</strong> CAD/RMS connectivity and AI-assisted operational recommendations are integration concepts and demonstrations, not currently represented as live production integrations.</p></div>
-            <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]" aria-label="Diagram showing TracePoint connecting agency systems to readiness views">
-              <div className="space-y-3">{["CAD / RMS", "Policy", "Accreditation"].map((label) => <div key={label} className="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-3 text-center text-xs font-semibold text-slate-300">{label}</div>)}</div>
-              <Radio size={22} className="mx-auto rotate-90 text-cyan-300 sm:rotate-0" aria-hidden="true" />
-              <div className="rounded-2xl border border-blue-400/30 bg-blue-500/10 p-5 text-center"><Activity size={24} className="mx-auto text-blue-300" /><p className="mt-3 text-sm font-bold text-white">TracePoint</p><p className="mt-1 text-[10px] leading-4 text-slate-400">Operational readiness</p></div>
-            </div>
+        <section className="accreditation-section">
+          <div className="section-shell accreditation-card">
+            <div className="accreditation-icon"><FileCheck2 size={24} aria-hidden="true" /></div>
+            <div className="accreditation-copy"><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> LIMITED ROLLOUT</p><h2>Operational records can support accreditation readiness.</h2><p>For supported standards, TracePoint can organize evidence from operational records and help teams see where documentation may be missing. Accreditation support is in limited rollout and does not replace an accreditation management system or guarantee compliance.</p></div>
+            <span className="accreditation-stamp">SUPPORTING<br />EVIDENCE</span>
           </div>
         </section>
 
-        <section id="demo" className="scroll-mt-20 py-20 sm:py-28">
-          <div className="mx-auto max-w-5xl px-5 text-center sm:px-8"><div className="rounded-[2rem] border border-blue-400/20 bg-[radial-gradient(circle_at_top,rgba(37,99,235,0.20),transparent_55%)] px-6 py-14 sm:px-12 sm:py-20"><p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-300">See the complete operational picture</p><h2 className="mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">Move from scattered records to readiness you can act on.</h2><p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400">Explore how TracePoint can bring your agency&apos;s people, equipment, fleet, and accountability workflows together.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link href="mailto:contact@tracepointhq.com?subject=TracePoint%20Demo%20Request" className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-500">Request a Demo <ArrowRight size={16} /></Link><Link href="https://tracepoint-amber.vercel.app/login?next=%2F" className="inline-flex items-center justify-center rounded-xl border border-slate-700 px-6 py-3.5 text-sm font-bold text-slate-200 transition hover:border-slate-500">Agency Sign In</Link></div></div></div>
+        <section className="closing-section" id="demo">
+          <div className="closing-orbit" aria-hidden="true" />
+          <div className="section-shell closing-content">
+            <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> A CLEARER OPERATIONAL PICTURE STARTS HERE</p>
+            <h2>See what connected<br />readiness can look like.</h2>
+            <p>Explore TracePoint with a walkthrough tailored to your department’s operational priorities.</p>
+            <div className="hero-actions"><Link className="button button-light" href={demoUrl}>Request a demo <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-outline-light" href={signInUrl}>Agency sign in</Link></div>
+          </div>
         </section>
-      </div>
+      </main>
 
-      <footer className="border-t border-white/5 py-8"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center sm:flex-row sm:px-8 sm:text-left"><Image src="/tracepoint-logo.png" alt="TracePoint" width={160} height={40} className="h-auto w-36 opacity-80" /><p className="text-xs text-slate-600">Operational readiness and accountability for public safety.</p></div></footer>
-    </main>
+      <footer className="site-footer">
+        <div className="section-shell footer-top"><BrandLockup footer /><p>Operational management for law enforcement.<br />Built for accountability. Designed for readiness.</p><Link className="footer-contact" href={demoUrl}>Contact TracePoint <ArrowRight size={14} aria-hidden="true" /></Link></div>
+        <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} TracePoint</span><span>Operational Management. Verified Readiness.</span><Link href={signInUrl}>Agency sign in</Link></div>
+      </footer>
+    </>
   );
 }
