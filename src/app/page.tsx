@@ -116,8 +116,8 @@ function WorkflowGraphic() {
     },
     {
       icon: Workflow,
-      title: "Automation & oversight",
-      items: ["Automation", "Reporting & audit trails", { label: "Accreditation", status: "Limited rollout" }, { label: "AI-assisted capabilities", status: "In development" }],
+      title: "Automation & accountability",
+      items: ["Automated workflows", "Operational reporting & audit trails", { label: "Accreditation", status: "Limited rollout" }, { label: "AI-assisted capabilities", status: "In development" }],
     },
   ];
 
