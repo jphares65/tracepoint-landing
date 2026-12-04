@@ -102,7 +102,7 @@ function WorkflowGraphic() {
         src="/mobile-home-demo.svg"
         alt="TracePoint mobile Home screen with QR scanning and navigation to range operations, fleet, equipment, inventory and firearms, plus a task summary."
         width={1206}
-        height={2144}
+        height={1944}
         priority
       />
       <figcaption>
