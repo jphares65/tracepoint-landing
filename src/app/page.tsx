@@ -107,7 +107,7 @@ function WorkflowGraphic() {
       />
       <figcaption>
         <strong>Command Pulse</strong>
-        <span>Example agency overview · synthetic demonstration data</span>
+        <span>Synthetic demonstration data</span>
       </figcaption>
     </figure>
   );
