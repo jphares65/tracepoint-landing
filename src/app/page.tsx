@@ -4,7 +4,6 @@ import Image from "next/image";
 import { BrandLockup } from "@/components/brand-lockup";
 import {
   ArrowDownRight,
-  ArrowRight,
   BadgeCheck,
   BellRing,
   CalendarDays,
@@ -17,9 +16,7 @@ import {
   ClipboardCheck,
   FileCheck2,
   Menu,
-  RadioTower,
   ShieldCheck,
-  Siren,
   UsersRound,
   Wrench,
 } from "lucide-react";
