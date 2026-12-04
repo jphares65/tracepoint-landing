@@ -99,15 +99,15 @@ function WorkflowGraphic() {
   return (
     <figure className="workflow-graphic product-shot">
       <Image
-        src="/command-pulse-demo.svg"
-        alt="TracePoint Command Pulse dashboard for Demo PD, showing training, fleet, qualification, certification, equipment and range readiness with synthetic demonstration data."
-        width={791}
-        height={500}
+        src="/mobile-home-demo.svg"
+        alt="TracePoint mobile Home screen with QR scanning and navigation to range operations, fleet, equipment, inventory and firearms, plus a task summary."
+        width={1206}
+        height={2144}
         priority
       />
       <figcaption>
-        <strong>Command Pulse</strong>
-        <span>Synthetic demonstration data</span>
+        <strong>TracePoint Home</strong>
+        <span>Mobile app screen</span>
       </figcaption>
     </figure>
   );
