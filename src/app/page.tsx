@@ -101,23 +101,46 @@ function WorkflowGraphic() {
   const domains = [
     {
       icon: UsersRound,
-      title: "People & readiness",
-      items: ["Officer records", "Training", "Certifications & qualifications"],
+      number: "01",
+      title: "People & qualifications",
+      entries: [
+        { label: "Personnel & officer records" },
+        { label: "Training" },
+        { label: "Certifications & qualifications" },
+      ],
     },
     {
       icon: ShieldCheck,
-      title: "Armory & assets",
-      items: ["Armory & range", "Equipment management", "Fleet management", "Inspections"],
+      number: "02",
+      title: "Armory & resources",
+      entries: [
+        { label: "Armory & range" },
+        { label: "Equipment management" },
+        { label: "Fleet management" },
+        { label: "Inspections" },
+      ],
     },
     {
       icon: Smartphone,
+      number: "03",
       title: "Field operations",
-      items: ["Mobile app access", "QR scanning", "Notifications & reminders", { label: "Scheduling", status: "In development" }],
+      entries: [
+        { label: "Mobile app access" },
+        { label: "QR scanning" },
+        { label: "Notifications & reminders" },
+        { label: "Scheduling", status: "In development" },
+      ],
     },
     {
       icon: Workflow,
+      number: "04",
       title: "Automation & accountability",
-      items: ["Automated workflows", "Operational reporting & audit trails", { label: "Accreditation", status: "Limited rollout" }, { label: "AI-assisted capabilities", status: "In development" }],
+      entries: [
+        { label: "Automated workflows" },
+        { label: "Operational reporting & audit trails" },
+        { label: "Accreditation", status: "Limited rollout" },
+        { label: "AI-assisted capabilities", status: "In development" },
+      ],
     },
   ];
 
@@ -125,36 +148,37 @@ function WorkflowGraphic() {
     <div
       className="workflow-graphic"
       role="img"
-      aria-label="TracePoint centralized law enforcement operations platform: officer records, training, certifications and qualifications, armory and range, equipment, fleet, inspections, mobile app access, QR scanning, notifications and reminders, automation, reporting and audit trails, with Accreditation in limited rollout and Scheduling and AI-assisted capabilities in development."
+      aria-label="TracePoint centralized operations platform: personnel and officer records, training, certifications and qualifications, armory and range, equipment, fleet, inspections, mobile app access, QR scanning, notifications and reminders, automated workflows, operational reporting and audit trails. Accreditation is in limited rollout; scheduling and AI-assisted capabilities are in development."
     >
       <div className="graphic-topline">
-        <span className="graphic-mark"><Siren size={15} aria-hidden="true" /> TRACEPOINT / OPERATIONS PLATFORM</span>
-        <span className="graphic-live"><i aria-hidden="true" /> ONE CONNECTED SYSTEM</span>
+        <span className="graphic-mark"><Siren size={15} aria-hidden="true" /> TRACEPOINT / PLATFORM OVERVIEW</span>
+        <span className="graphic-live"><i aria-hidden="true" /> CENTRALIZED OPERATIONS</span>
       </div>
       <div className="graphic-center graphic-overview">
         <div className="hub-card hub-card-wide">
           <div className="hub-icon"><RadioTower size={22} aria-hidden="true" /></div>
           <div className="hub-copy">
-            <span className="hub-label">CENTRALIZED LAW ENFORCEMENT PLATFORM</span>
+            <span className="hub-label">ONE CONNECTED LAW ENFORCEMENT PLATFORM</span>
             <strong>Operational management</strong>
             <span className="hub-caption">Readiness · accountability · automation</span>
           </div>
         </div>
         <div className="domain-grid">
-          {domains.map(({ icon: Icon, title, items }) => (
-            <section className="domain-card" key={title} aria-label={title}>
-              <div className="domain-heading"><Icon size={15} aria-hidden="true" /><h3>{title}</h3></div>
-              <div className="domain-tags">
-                {items.map((item) => {
-                  const label = typeof item === "string" ? item : item.label;
-                  const status = typeof item === "string" ? undefined : item.status;
-                  return (
-                    <span className={status ? "domain-tag domain-tag-status" : "domain-tag"} key={label}>
-                      {label}{status && <small>{status}</small>}
-                    </span>
-                  );
-                })}
+          {domains.map(({ icon: Icon, number, title, entries }) => (
+            <section className="domain-card" key={number} aria-label={title}>
+              <div className="domain-heading">
+                <span className="domain-icon"><Icon size={16} aria-hidden="true" /></span>
+                <span className="domain-number">{number}</span>
+                <h3>{title}</h3>
               </div>
+              <ul className="domain-list">
+                {entries.map(({ label, status }) => (
+                  <li key={label}>
+                    <span>{label}</span>
+                    {status && <small className={status === "Limited rollout" ? "domain-status domain-status-limited" : "domain-status"}>{status}</small>}
+                  </li>
+                ))}
+              </ul>
             </section>
           ))}
         </div>
