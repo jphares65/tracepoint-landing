@@ -99,56 +99,19 @@ const stages = [
 
 function WorkflowGraphic() {
   return (
-    <div
-      className="workflow-graphic operations-flow"
-      role="img"
-      aria-label="TracePoint connects personnel and qualification records, equipment and fleet, and field operations through automated workflows, reminders and notifications to support operational readiness, accountability and audit trails. Accreditation is in limited rollout; scheduling with AI assistance is in development."
-    >
-      <div className="ops-graph-header">
-        <span className="ops-brand"><Siren size={16} aria-hidden="true" /> TRACEPOINT</span>
-        <span>CONNECTED OPERATIONS</span>
-      </div>
-      <div className="ops-flow">
-        <section className="ops-records" aria-label="Operational records">
-          <p className="ops-eyebrow">01 / DEPARTMENT RECORDS</p>
-          <div className="ops-stream">
-            <span className="ops-stream-icon"><UsersRound size={17} aria-hidden="true" /></span>
-            <div><strong>People & qualifications</strong><span>Officer records · Training · Certifications</span></div>
-          </div>
-          <div className="ops-stream">
-            <span className="ops-stream-icon"><ShieldCheck size={17} aria-hidden="true" /></span>
-            <div><strong>Equipment & fleet</strong><span>Armory · Range · Equipment · Vehicles · Inspections</span></div>
-          </div>
-          <div className="ops-stream">
-            <span className="ops-stream-icon"><Smartphone size={17} aria-hidden="true" /></span>
-            <div><strong>Field operations</strong><span>Mobile access · QR scanning · Scheduling</span></div>
-          </div>
-        </section>
-        <span className="ops-connector" aria-hidden="true"><ArrowRight size={17} /></span>
-        <section className="ops-engine" aria-label="Automated workflows">
-          <span className="ops-engine-icon"><Workflow size={21} aria-hidden="true" /></span>
-          <p className="ops-eyebrow">02 / DAILY ACTION</p>
-          <h3>Automated workflows</h3>
-          <ul>
-            <li><BellRing size={14} aria-hidden="true" /> Reminders & notifications</li>
-            <li><QrCode size={14} aria-hidden="true" /> Scan-to-record access</li>
-            <li><ClipboardCheck size={14} aria-hidden="true" /> Follow-up & accountability</li>
-          </ul>
-        </section>
-        <span className="ops-connector" aria-hidden="true"><ArrowRight size={17} /></span>
-        <section className="ops-outcomes" aria-label="Readiness and accountability">
-          <p className="ops-eyebrow">03 / OPERATIONAL OUTCOMES</p>
-          <div className="ops-outcome-primary">
-            <BadgeCheck size={19} aria-hidden="true" />
-            <div><strong>Verified readiness</strong><span>Know what needs attention</span></div>
-          </div>
-          <div className="ops-outcome-row"><span>Accountability & audit trails</span><ShieldCheck size={15} aria-hidden="true" /></div>
-          <div className="ops-status-row"><span>Accreditation</span><small className="ops-status ops-status-limited">Limited rollout</small></div>
-          <div className="ops-status-row"><span>Scheduling + AI assistance</span><small className="ops-status">In development</small></div>
-        </section>
-      </div>
-      <div className="ops-graph-footer"><span>ONE OPERATIONAL PICTURE</span><span>WEB + MOBILE</span></div>
-    </div>
+    <figure className="workflow-graphic product-shot">
+      <Image
+        src="/command-pulse-demo.svg"
+        alt="TracePoint Command Pulse dashboard for Demo PD, showing training, fleet, qualification, certification, equipment and range readiness with synthetic demonstration data."
+        width={791}
+        height={500}
+        priority
+      />
+      <figcaption>
+        <strong>Command Pulse</strong>
+        <span>Example agency overview · synthetic demonstration data</span>
+      </figcaption>
+    </figure>
   );
 }
 export default function LandingPage() {
@@ -165,7 +128,7 @@ export default function LandingPage() {
           </div>
           <div className="nav-actions">
             <Link className="sign-in-link" href={signInUrl}>Agency sign in</Link>
-            <Link className="button button-primary button-small" href={demoUrl}>Request a demo <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link className="button button-primary button-small" href={demoUrl}>Request a demo </Link>
           </div>
           <details className="mobile-menu">
             <summary aria-label="Open navigation menu"><Menu size={22} aria-hidden="true" /></summary>
@@ -179,12 +142,12 @@ export default function LandingPage() {
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-shell">
             <div className="hero-copy">
-              <p className="eyebrow"><span className="eyebrow-line" /> LAW ENFORCEMENT OPERATIONS</p>
-              <h1>Operational management.<br /><span>Verified readiness.</span></h1>
-              <p className="hero-description">Replace spreadsheets, paper forms and disconnected records with one platform built for law enforcement. Automate routine administrative work, manage your department’s operations and keep your personnel, equipment and vehicles ready for duty.</p>
+              <p className="eyebrow"><span className="eyebrow-line" /> OPERATIONAL MANAGEMENT · VERIFIED READINESS</p>
+              <h1>Built for the work<br /><span>behind readiness.</span></h1>
+              <p className="hero-description">Bring personnel, training, qualifications, armory, equipment and fleet into one operational platform. Track inspections, coordinate reminders and see what needs attention from the station or the field.</p>
               <div className="hero-actions">
-                <Link className="button button-primary" href={demoUrl}>Request a demo <ArrowRight size={17} aria-hidden="true" /></Link>
-                <a className="button button-ghost" href="#platform">Explore the platform <span className="button-arrow">↓</span></a>
+                <Link className="button button-primary" href={demoUrl}>Request a demo</Link>
+                <a className="button button-ghost" href="#platform">Explore the platform</a>
               </div>
               <div className="field-note"><span className="note-rule" /><p>In operational use in New Jersey. Designed for law enforcement agencies nationwide.</p></div>
             </div>
@@ -293,7 +256,7 @@ export default function LandingPage() {
               <p className="eyebrow"><span className="eyebrow-line" /> COMMAND-LEVEL READINESS</p>
               <h2>Know what is ready.<br /><span>Know what needs attention.</span></h2>
               <p>Give supervisors and command staff a clear view of personnel, equipment and fleet readiness. Spend less time checking spreadsheets and more time addressing problems before they affect operations.</p>
-              <Link className="text-link" href={demoUrl}>See how it fits your agency <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="text-link" href={demoUrl}>See how it fits your agency </Link>
             </div>
             <div className="readiness-list">
               <div><span>01</span><div><h3>Know what needs attention</h3><p>See upcoming expirations, overdue inspections, missing requirements and out-of-service equipment.</p></div></div>
@@ -341,13 +304,13 @@ export default function LandingPage() {
             <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> SEE TRACEPOINT IN ACTION</p>
             <h2>See what TracePoint can do<br />for your department.</h2>
             <p>Request a demonstration tailored to your department. See how TracePoint can help replace spreadsheets and paper, reduce administrative work and improve accountability.</p>
-            <div className="hero-actions"><Link className="button button-light" href={demoUrl}>Request a demo <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-outline-light" href={signInUrl}>Agency sign in</Link></div>
+            <div className="hero-actions"><Link className="button button-light" href={demoUrl}>Request a demo </Link><Link className="button button-outline-light" href={signInUrl}>Agency sign in</Link></div>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="section-shell footer-top"><BrandLockup footer /><p>The unified operational management platform for law enforcement.</p><Link className="footer-contact" href={demoUrl}>Contact TracePoint <ArrowRight size={14} aria-hidden="true" /></Link></div>
+        <div className="section-shell footer-top"><BrandLockup footer /><p>The unified operational management platform for law enforcement.</p><Link className="footer-contact" href={demoUrl}>Contact TracePoint </Link></div>
         <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} TracePoint</span><span>Operational Management. Verified Readiness.</span><Link href={signInUrl}>Agency sign in</Link></div>
       </footer>
     </>
