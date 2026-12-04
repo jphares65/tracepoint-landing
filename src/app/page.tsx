@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { BrandLockup } from "@/components/brand-lockup";
 import {
   ArrowDownRight,
   ArrowRight,
   BadgeCheck,
+  BellRing,
+  CalendarDays,
+  QrCode,
+  Smartphone,
+  Sparkles,
+  Workflow,
   Boxes,
   CarFront,
   ClipboardCheck,
@@ -19,6 +26,8 @@ import {
 
 const signInUrl = "https://tracepoint-amber.vercel.app/login?next=%2F";
 const demoUrl = "mailto:contact@tracepointhq.com?subject=TracePoint%20Demo%20Request";
+const appStoreUrl = "https://apps.apple.com/us/app/tracepoint-public-safety/id6822857673";
+const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.jphares65.tracepointmobile";
 
 export const metadata: Metadata = {
   title: { absolute: "TracePoint | Operational Management. Verified Readiness." },
@@ -38,45 +47,54 @@ const modules = [
   {
     icon: UsersRound,
     number: "01",
-    title: "People & qualifications",
-    body: "Keep training, credentials, qualifications, and expiring requirements connected to the people who need them.",
+    title: "Personnel, training & certifications",
+    body: "Track officer training, certifications, firearms qualifications, expiration dates and outstanding requirements.",
   },
   {
     icon: ShieldCheck,
     number: "02",
-    title: "Armory & range",
-    body: "Manage firearms, ammunition, inspections, range qualifications, and digital range workflows.",
+    title: "Armory & range management",
+    body: "Manage duty and off-duty firearms, ammunition, firearm inspections, range days, digital range packets and qualification records.",
   },
   {
     icon: Boxes,
     number: "03",
-    title: "Equipment accountability",
-    body: "See inventory, assignment, service condition, inspection history, and the record behind each handoff.",
+    title: "Equipment management",
+    body: "Track department-issued equipment, officer assignments, inspections, inventory and serviceability.",
   },
   {
     icon: CarFront,
     number: "04",
-    title: "Fleet readiness",
-    body: "Connect vehicle inspections, maintenance, work orders, documents, and installed equipment.",
+    title: "Fleet management",
+    body: "Manage patrol vehicles, inspections, maintenance, work orders, records and vehicle equipment.",
   },
   {
     icon: ClipboardCheck,
     number: "05",
     title: "Daily operations",
-    body: "Bring approvals, due dates, notifications, and follow-up work into view across desktop and mobile access.",
+    body: "Track approvals, deadlines, outstanding tasks and notifications in one place.",
   },
   {
     icon: FileCheck2,
     number: "06",
-    title: "Reporting & standards",
-    body: "Give teams useful reports and a clearer view of operational records that support readiness.",
+    title: "Reporting & accountability",
+    body: "Give supervisors and command staff access to operational reports and records that need attention.",
   },
 ];
 
+const differentiators = [
+  { icon: Smartphone, title: "Web and mobile access", body: "Access supported records and complete operational tasks from the station, a patrol vehicle or the field." },
+  { icon: QrCode, title: "QR code scanning", body: "Scan supported equipment and vehicle identifiers to pull up the right records and workflows without searching through lists." },
+  { icon: BellRing, title: "Automated notifications", body: "Keep upcoming deadlines, expiring requirements and outstanding tasks in view through automated reminders and notifications." },
+  { icon: Workflow, title: "Automated administrative work", body: "Connect training, qualifications, inspections and operational records to reduce repetitive data entry and manual tracking." },
+  { icon: ShieldCheck, title: "Readiness monitoring", body: "Identify overdue, expired, incomplete and out-of-service records before they get overlooked." },
+  { icon: Sparkles, title: "AI-assisted scheduling", body: "In development: interpret collective bargaining agreements and department policies with AI assistance, then apply approved rules to scheduling decisions." },
+];
+
 const stages = [
-  { label: "Record", note: "A person, vehicle, or asset", icon: Boxes },
-  { label: "Verify", note: "Requirements and condition", icon: BadgeCheck },
-  { label: "Act", note: "Follow-up with ownership", icon: ArrowDownRight },
+  { label: "Record", note: "Training, inspections and assignments", icon: Boxes },
+  { label: "Verify", note: "Check qualifications and requirements", icon: BadgeCheck },
+  { label: "Act", note: "Address problems and track follow-up", icon: ArrowDownRight },
 ];
 
 function WorkflowGraphic() {
@@ -84,7 +102,7 @@ function WorkflowGraphic() {
     <div className="workflow-graphic" role="img" aria-label="Illustration of connected people, training, armory, and fleet workflows around one operational readiness view">
       <div className="graphic-topline">
         <span className="graphic-mark"><Siren size={15} aria-hidden="true" /> OPERATIONS / READINESS</span>
-        <span className="graphic-live"><i aria-hidden="true" /> CONNECTED WORKFLOWS</span>
+        <span className="graphic-live"><i aria-hidden="true" /> DEPARTMENT RECORDS</span>
       </div>
       <div className="graphic-center">
         <div className="orbit orbit-one" />
@@ -93,14 +111,14 @@ function WorkflowGraphic() {
           <div className="hub-icon"><RadioTower size={23} aria-hidden="true" /></div>
           <span className="hub-label">ONE AGENCY VIEW</span>
           <strong>Operational<br />readiness</strong>
-          <span className="hub-caption">People · assets · accountability</span>
+          <span className="hub-caption">Personnel · equipment · fleet</span>
         </div>
-        <span className="orbit-node node-a"><UsersRound size={17} aria-hidden="true" /><span>PEOPLE</span></span>
+        <span className="orbit-node node-a"><UsersRound size={17} aria-hidden="true" /><span>PERSONNEL</span></span>
         <span className="orbit-node node-b"><Wrench size={17} aria-hidden="true" /><span>FLEET</span></span>
         <span className="orbit-node node-c"><ShieldCheck size={17} aria-hidden="true" /><span>ARMORY</span></span>
         <span className="orbit-node node-d"><ClipboardCheck size={17} aria-hidden="true" /><span>TRAINING</span></span>
       </div>
-      <div className="graphic-footer"><span>CONNECTED BY RECORDS</span><span>DESIGNED FOR ACCOUNTABILITY</span></div>
+      <div className="graphic-footer"><span>ONE CENTRALIZED SYSTEM</span><span>DESIGNED FOR ACCOUNTABILITY</span></div>
     </div>
   );
 }
@@ -114,7 +132,7 @@ export default function LandingPage() {
           <BrandLockup />
           <div className="nav-links">
             <a href="#platform">Platform</a>
-            <a href="#how-it-works">How it works</a>
+            <a href="#why-tracepoint">Why TracePoint</a>
             <a href="#readiness">Readiness</a>
           </div>
           <div className="nav-actions">
@@ -123,7 +141,7 @@ export default function LandingPage() {
           </div>
           <details className="mobile-menu">
             <summary aria-label="Open navigation menu"><Menu size={22} aria-hidden="true" /></summary>
-            <div className="mobile-menu-panel"><a href="#platform">Platform</a><a href="#how-it-works">How it works</a><a href="#readiness">Readiness</a><Link href={signInUrl}>Agency sign in</Link></div>
+            <div className="mobile-menu-panel"><a href="#platform">Platform</a><a href="#why-tracepoint">Why TracePoint</a><a href="#readiness">Readiness</a><a href="#mobile">Mobile app</a><Link href={signInUrl}>Agency sign in</Link></div>
           </details>
         </nav>
       </header>
@@ -135,7 +153,7 @@ export default function LandingPage() {
             <div className="hero-copy">
               <p className="eyebrow"><span className="eyebrow-line" /> LAW ENFORCEMENT OPERATIONS</p>
               <h1>Operational management.<br /><span>Verified readiness.</span></h1>
-              <p className="hero-description">Bring people, equipment, fleet, training, and accountability into one connected operational picture—built for the demands of law enforcement.</p>
+              <p className="hero-description">Replace spreadsheets, paper forms and disconnected records with one platform built for law enforcement. Automate routine administrative work, manage your department’s operations and keep your personnel, equipment and vehicles ready for duty.</p>
               <div className="hero-actions">
                 <Link className="button button-primary" href={demoUrl}>Request a demo <ArrowRight size={17} aria-hidden="true" /></Link>
                 <a className="button button-ghost" href="#platform">Explore the platform <span className="button-arrow">↓</span></a>
@@ -144,24 +162,41 @@ export default function LandingPage() {
             </div>
             <WorkflowGraphic />
           </div>
-          <div className="hero-base"><span>BUILT FOR THE REALITY OF THE SHIFT</span><span>01 — 06 / CONNECTED OPERATIONS</span></div>
+          <div className="hero-base"><span>LESS PAPERWORK. MORE TIME FOR POLICE WORK.</span><span>WEB + MOBILE</span></div>
         </section>
 
         <section className="proof-band" aria-label="Platform principles">
-          <div><span className="proof-icon"><ShieldCheck size={19} aria-hidden="true" /></span><span>Accountability<br /><strong>with context</strong></span></div>
+          <div><span className="proof-icon"><ShieldCheck size={19} aria-hidden="true" /></span><span>Replace spreadsheets<br /><strong>and paper forms</strong></span></div>
           <div><span className="proof-icon"><BadgeCheck size={19} aria-hidden="true" /></span><span>Readiness<br /><strong>you can verify</strong></span></div>
-          <div><span className="proof-icon"><RadioTower size={19} aria-hidden="true" /></span><span>Connected<br /><strong>operational records</strong></span></div>
+          <div><span className="proof-icon"><RadioTower size={19} aria-hidden="true" /></span><span>Automate<br /><strong>routine administrative work</strong></span></div>
         </section>
 
-        <section className="intro-section" id="how-it-works">
+        <section className="platform-section !bg-white !py-20" id="why-tracepoint" aria-labelledby="why-title">
+          <div className="section-shell">
+            <div className="section-heading">
+              <div><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> WHY TRACEPOINT</p><h2 id="why-title">More than digital records.<br /><span>Tools that do the work.</span></h2></div>
+              <p>Spreadsheets store information. TracePoint helps your department act on it — with mobile access, automation, notifications and readiness monitoring.</p>
+            </div>
+            <div className="module-grid">
+              {differentiators.map(({ icon: Icon, title, body }, index) => (
+                <article className="module-card !min-h-[215px]" key={title}>
+                  <div className="module-card-top"><span className="module-icon"><Icon size={22} aria-hidden="true" /></span><span className="module-number">0{index + 1}</span></div>
+                  <h3>{title}</h3><p>{body}</p><span className="module-rule" />
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="intro-section !bg-[#f5f7fa]" id="how-it-works">
           <div className="section-shell intro-grid">
             <div>
               <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> THE TRACEPOINT APPROACH</p>
-              <h2>Readiness is built<br />in the daily work.</h2>
+              <h2>Less paperwork.<br />More time for police work.</h2>
             </div>
             <div className="intro-copy">
-              <p>Records matter when they help people make the next operational decision. TracePoint connects the work of maintaining people, equipment, vehicles, and qualifications with the follow-up that keeps an agency ready.</p>
-              <p>One shared operational context gives officers, supervisors, and command staff clearer ownership of what is current, what needs attention, and what happens next.</p>
+              <p>Stop searching through spreadsheets, binders and separate files. Record inspections, qualifications, equipment assignments and vehicle maintenance in one centralized system.</p>
+              <p>TracePoint helps track deadlines, flag outstanding requirements and notify responsible personnel. Supervisors can see what needs attention without chasing down records or manually checking multiple lists.</p>
             </div>
           </div>
           <div className="section-shell stages" aria-label="Operational readiness workflow">
@@ -179,8 +214,8 @@ export default function LandingPage() {
         <section className="platform-section" id="platform">
           <div className="section-shell">
             <div className="section-heading">
-              <div><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> THE PLATFORM</p><h2>Every part of readiness,<br /><span>connected to the next.</span></h2></div>
-              <p>TracePoint brings essential operational workflows together around the people and resources they support.</p>
+              <div><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> THE PLATFORM</p><h2>Manage your department’s<br /><span>operations in one place.</span></h2></div>
+              <p>From firearms qualifications to patrol vehicle inspections, keep the records your department relies on together.</p>
             </div>
             <div className="module-grid">
               {modules.map(({ icon: Icon, number, title, body }) => (
@@ -190,22 +225,52 @@ export default function LandingPage() {
                 </article>
               ))}
             </div>
-            <p className="capability-note">Capabilities and availability vary by agency and rollout. Ask us about the current platform experience for your department.</p>
+            <p className="capability-note">Feature availability may vary by agency and rollout. Ask us what is available for your department.</p>
+          </div>
+        </section>
+
+        <section className="intro-section !py-20" id="mobile" aria-labelledby="mobile-title">
+          <div className="section-shell grid items-center gap-10 md:grid-cols-2 md:gap-20">
+            <div>
+              <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> TRACEPOINT MOBILE</p>
+              <h2 id="mobile-title">Built for the station.<br />Ready for the field.</h2>
+              <p className="mt-5 text-[15px] leading-relaxed text-slate-600">Take TracePoint with you on iPhone or Android. Officers can access authorized records, scan supported QR codes, review assigned equipment and vehicles, and complete supported inspections from their mobile devices.</p>
+              <p className="mt-5 text-sm font-bold text-slate-800">Available on the App Store and Google Play.</p>
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <a href={appStoreUrl} aria-label="Download TracePoint on the App Store">
+                  <Image unoptimized src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width={250} height={83} className="h-[46px] w-auto" />
+                </a>
+                <a href={googlePlayUrl} aria-label="Get TracePoint on Google Play">
+                  <Image unoptimized src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" alt="Get it on Google Play" width={646} height={250} className="h-[65px] w-auto" />
+                </a>
+              </div>
+              <p className="mt-2 text-xs text-slate-500">Agency-authorized account required. Mobile capabilities vary by app version and permissions.</p>
+            </div>
+            <div className="grid gap-3 border border-slate-200 bg-[#0a1728] p-7 text-white sm:p-10" aria-label="Examples of mobile workflows">
+              <div className="flex items-center gap-3 border-b border-white/15 pb-5 text-[#77b8ff]"><Smartphone size={28} aria-hidden="true" /><span className="text-xs font-bold tracking-widest">MOBILE WORKFLOWS</span></div>
+              {[
+                { icon: QrCode, title: "Scan a QR code", detail: "Access supported equipment or vehicle records." },
+                { icon: ClipboardCheck, title: "Complete vehicle inspections", detail: "Document inspection results and maintenance concerns." },
+                { icon: ShieldCheck, title: "Review assigned equipment", detail: "See authorized equipment and firearm information." },
+              ].map(({icon: Icon, title, detail}) => (
+                <div className="flex items-start gap-4 border-b border-white/10 py-4 last:border-0" key={title}><Icon className="shrink-0 text-[#77b8ff]" size={24} aria-hidden="true" /><div><h3 className="text-base font-bold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p></div></div>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="readiness-section" id="readiness">
           <div className="section-shell readiness-layout">
             <div className="readiness-copy">
-              <p className="eyebrow"><span className="eyebrow-line" /> FROM OPERATIONS TO READINESS</p>
-              <h2>Make the status clear.<br /><span>Make the next step actionable.</span></h2>
-              <p>When records share context, teams spend less time reconciling separate lists and more time resolving the work in front of them. TracePoint supports practical accountability across the shift, the unit, and the agency.</p>
+              <p className="eyebrow"><span className="eyebrow-line" /> COMMAND-LEVEL READINESS</p>
+              <h2>Know what is ready.<br /><span>Know what needs attention.</span></h2>
+              <p>Give supervisors and command staff a clear view of personnel, equipment and fleet readiness. Spend less time checking spreadsheets and more time addressing problems before they affect operations.</p>
               <Link className="text-link" href={demoUrl}>See how it fits your agency <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
             <div className="readiness-list">
-              <div><span>01</span><div><h3>Know what needs attention</h3><p>Bring due, expired, incomplete, and out-of-service records into view.</p></div></div>
-              <div><span>02</span><div><h3>Keep ownership visible</h3><p>Connect follow-up work to the people responsible for resolving it.</p></div></div>
-              <div><span>03</span><div><h3>Support confident decisions</h3><p>Give leaders operational context across personnel and resources.</p></div></div>
+              <div><span>01</span><div><h3>Know what needs attention</h3><p>See upcoming expirations, overdue inspections, missing requirements and out-of-service equipment.</p></div></div>
+              <div><span>02</span><div><h3>Know who is responsible</h3><p>Track outstanding tasks and the personnel responsible for follow-up.</p></div></div>
+              <div><span>03</span><div><h3>See the big picture</h3><p>Review the status of personnel, equipment and vehicles across your department.</p></div></div>
             </div>
           </div>
         </section>
@@ -213,24 +278,41 @@ export default function LandingPage() {
         <section className="systems-section" aria-labelledby="systems-title">
           <div className="section-shell systems-layout">
             <div><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> BUILT TO FIT YOUR OPERATION</p><h2 id="systems-title">Complements the systems your agency already relies on.</h2></div>
-            <p>TracePoint focuses on operational management and readiness workflows alongside your CAD/RMS and agency policies. It is designed to add shared context and accountability without replacing your core systems of record.</p>
+            <p>TracePoint replaces manual operational tracking, not your CAD or RMS. Manage training, qualifications, equipment, vehicles and related administrative work alongside the systems your department already uses.</p>
           </div>
         </section>
 
-        <section className="accreditation-section">
+        <section className="intro-section !py-16" aria-labelledby="aws-title">
+          <div className="section-shell grid items-center gap-8 border-y border-slate-200 py-10 md:grid-cols-[1fr_auto] md:gap-16">
+            <div><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> CLOUD INFRASTRUCTURE</p><h2 id="aws-title" className="!text-3xl">Hosted on Amazon Web Services</h2><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">The TracePoint operational application runs on AWS cloud infrastructure. Agency records are protected by role-based access controls, and audit trails support accountability for authorized activity.</p></div>
+            <a href="https://aws.amazon.com/what-is-cloud-computing/" className="inline-flex w-fit p-8" aria-label="Powered by AWS cloud computing">
+              <Image unoptimized src="https://d0.awsstatic.com/logos/powered-by-aws.png" alt="Powered by AWS" width={200} height={72} className="h-auto w-[160px]" />
+            </a>
+          </div>
+        </section>
+
+        <section className="accreditation-section !pb-20">
           <div className="section-shell accreditation-card">
             <div className="accreditation-icon"><FileCheck2 size={24} aria-hidden="true" /></div>
-            <div className="accreditation-copy"><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> LIMITED ROLLOUT</p><h2>Operational records can support accreditation readiness.</h2><p>For supported standards, TracePoint can organize evidence from operational records and help teams see where documentation may be missing. Accreditation support is in limited rollout and does not replace an accreditation management system or guarantee compliance.</p></div>
+            <div className="accreditation-copy"><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> LIMITED ROLLOUT</p><h2>Put everyday records to work for accreditation.</h2><p>For supported standards, TracePoint collects evidence from existing operational records and identifies documentation gaps. Background collection and automatic corrective actions are in development. Accreditation support is in limited rollout and does not guarantee compliance or replace a full accreditation management system.</p></div>
             <span className="accreditation-stamp">SUPPORTING<br />EVIDENCE</span>
+          </div>
+        </section>
+
+        <section className="accreditation-section !pb-20" aria-labelledby="scheduling-title">
+          <div className="section-shell accreditation-card">
+            <div className="accreditation-icon"><CalendarDays size={24} aria-hidden="true" /></div>
+            <div className="accreditation-copy"><p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> IN DEVELOPMENT</p><h2 id="scheduling-title">Intelligent police scheduling.</h2><p>Designed for shift rotations, daily rosters, leave, overtime and staffing coverage. Planned AI-assisted CBA and department policy interpretation will help agencies turn approved rules into scheduling requirements and connect staffing decisions with officer readiness.</p></div>
+            <span className="accreditation-stamp">IN<br />DEVELOPMENT</span>
           </div>
         </section>
 
         <section className="closing-section" id="demo">
           <div className="closing-orbit" aria-hidden="true" />
           <div className="section-shell closing-content">
-            <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> A CLEARER OPERATIONAL PICTURE STARTS HERE</p>
-            <h2>See what connected<br />readiness can look like.</h2>
-            <p>Explore TracePoint with a walkthrough tailored to your department’s operational priorities.</p>
+            <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> SEE TRACEPOINT IN ACTION</p>
+            <h2>See what TracePoint can do<br />for your department.</h2>
+            <p>Request a demonstration tailored to your department. See how TracePoint can help replace spreadsheets and paper, reduce administrative work and improve accountability.</p>
             <div className="hero-actions"><Link className="button button-light" href={demoUrl}>Request a demo <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-outline-light" href={signInUrl}>Agency sign in</Link></div>
           </div>
         </section>
