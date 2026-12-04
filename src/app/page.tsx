@@ -98,31 +98,71 @@ const stages = [
 ];
 
 function WorkflowGraphic() {
+  const domains = [
+    {
+      icon: UsersRound,
+      title: "People & readiness",
+      items: ["Officer records", "Training", "Certifications & qualifications"],
+    },
+    {
+      icon: ShieldCheck,
+      title: "Armory & assets",
+      items: ["Armory & range", "Equipment management", "Fleet management", "Inspections"],
+    },
+    {
+      icon: Smartphone,
+      title: "Field operations",
+      items: ["Mobile app access", "QR scanning", "Notifications & reminders", { label: "Scheduling", status: "In development" }],
+    },
+    {
+      icon: Workflow,
+      title: "Automation & oversight",
+      items: ["Automation", "Reporting & audit trails", { label: "Accreditation", status: "Limited rollout" }, { label: "AI-assisted capabilities", status: "In development" }],
+    },
+  ];
+
   return (
-    <div className="workflow-graphic" role="img" aria-label="Illustration of connected people, training, armory, and fleet workflows around one operational readiness view">
+    <div
+      className="workflow-graphic"
+      role="img"
+      aria-label="TracePoint centralized law enforcement operations platform: officer records, training, certifications and qualifications, armory and range, equipment, fleet, inspections, mobile app access, QR scanning, notifications and reminders, automation, reporting and audit trails, with Accreditation in limited rollout and Scheduling and AI-assisted capabilities in development."
+    >
       <div className="graphic-topline">
-        <span className="graphic-mark"><Siren size={15} aria-hidden="true" /> OPERATIONS / READINESS</span>
-        <span className="graphic-live"><i aria-hidden="true" /> DEPARTMENT RECORDS</span>
+        <span className="graphic-mark"><Siren size={15} aria-hidden="true" /> TRACEPOINT / OPERATIONS PLATFORM</span>
+        <span className="graphic-live"><i aria-hidden="true" /> ONE CONNECTED SYSTEM</span>
       </div>
-      <div className="graphic-center">
-        <div className="orbit orbit-one" />
-        <div className="orbit orbit-two" />
-        <div className="hub-card">
-          <div className="hub-icon"><RadioTower size={23} aria-hidden="true" /></div>
-          <span className="hub-label">ONE AGENCY VIEW</span>
-          <strong>Operational<br />readiness</strong>
-          <span className="hub-caption">Personnel · equipment · fleet</span>
+      <div className="graphic-center graphic-overview">
+        <div className="hub-card hub-card-wide">
+          <div className="hub-icon"><RadioTower size={22} aria-hidden="true" /></div>
+          <div className="hub-copy">
+            <span className="hub-label">CENTRALIZED LAW ENFORCEMENT PLATFORM</span>
+            <strong>Operational management</strong>
+            <span className="hub-caption">Readiness · accountability · automation</span>
+          </div>
         </div>
-        <span className="orbit-node node-a"><UsersRound size={17} aria-hidden="true" /><span>PERSONNEL</span></span>
-        <span className="orbit-node node-b"><Wrench size={17} aria-hidden="true" /><span>FLEET</span></span>
-        <span className="orbit-node node-c"><ShieldCheck size={17} aria-hidden="true" /><span>ARMORY</span></span>
-        <span className="orbit-node node-d"><ClipboardCheck size={17} aria-hidden="true" /><span>TRAINING</span></span>
+        <div className="domain-grid">
+          {domains.map(({ icon: Icon, title, items }) => (
+            <section className="domain-card" key={title} aria-label={title}>
+              <div className="domain-heading"><Icon size={15} aria-hidden="true" /><h3>{title}</h3></div>
+              <div className="domain-tags">
+                {items.map((item) => {
+                  const label = typeof item === "string" ? item : item.label;
+                  const status = typeof item === "string" ? undefined : item.status;
+                  return (
+                    <span className={status ? "domain-tag domain-tag-status" : "domain-tag"} key={label}>
+                      {label}{status && <small>{status}</small>}
+                    </span>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
-      <div className="graphic-footer"><span>ONE CENTRALIZED SYSTEM</span><span>DESIGNED FOR ACCOUNTABILITY</span></div>
+      <div className="graphic-footer"><span>OPERATIONS · READINESS · ACCOUNTABILITY</span><span>WEB + MOBILE</span></div>
     </div>
   );
 }
-
 export default function LandingPage() {
   return (
     <>
