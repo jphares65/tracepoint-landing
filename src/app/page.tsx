@@ -98,92 +98,56 @@ const stages = [
 ];
 
 function WorkflowGraphic() {
-  const domains = [
-    {
-      icon: UsersRound,
-      number: "01",
-      title: "People & qualifications",
-      entries: [
-        { label: "Personnel & officer records" },
-        { label: "Training" },
-        { label: "Certifications & qualifications" },
-      ],
-    },
-    {
-      icon: ShieldCheck,
-      number: "02",
-      title: "Armory & resources",
-      entries: [
-        { label: "Armory & range" },
-        { label: "Equipment management" },
-        { label: "Fleet management" },
-        { label: "Inspections" },
-      ],
-    },
-    {
-      icon: Smartphone,
-      number: "03",
-      title: "Field operations",
-      entries: [
-        { label: "Mobile app access" },
-        { label: "QR scanning" },
-        { label: "Notifications & reminders" },
-        { label: "Scheduling", status: "In development" },
-      ],
-    },
-    {
-      icon: Workflow,
-      number: "04",
-      title: "Automation & accountability",
-      entries: [
-        { label: "Automated workflows" },
-        { label: "Operational accountability & audit trails" },
-        { label: "Accreditation", status: "Limited rollout" },
-        { label: "AI-assisted capabilities", status: "In development" },
-      ],
-    },
-  ];
-
   return (
     <div
-      className="workflow-graphic"
+      className="workflow-graphic operations-flow"
       role="img"
-      aria-label="TracePoint centralized operations platform: personnel and officer records, training, certifications and qualifications, armory and range, equipment, fleet, inspections, mobile app access, QR scanning, notifications and reminders, automated workflows, operational reporting and audit trails. Accreditation is in limited rollout; scheduling and AI-assisted capabilities are in development."
+      aria-label="TracePoint connects personnel and qualification records, equipment and fleet, and field operations through automated workflows, reminders and notifications to support operational readiness, accountability and audit trails. Accreditation is in limited rollout; scheduling with AI assistance is in development."
     >
-      <div className="graphic-topline">
-        <span className="graphic-mark"><Siren size={15} aria-hidden="true" /> TRACEPOINT / PLATFORM OVERVIEW</span>
-        <span className="graphic-live"><i aria-hidden="true" /> CENTRALIZED OPERATIONS</span>
+      <div className="ops-graph-header">
+        <span className="ops-brand"><Siren size={16} aria-hidden="true" /> TRACEPOINT</span>
+        <span>CONNECTED OPERATIONS</span>
       </div>
-      <div className="graphic-center graphic-overview">
-        <div className="hub-card hub-card-wide">
-          <div className="hub-icon"><RadioTower size={22} aria-hidden="true" /></div>
-          <div className="hub-copy">
-            <span className="hub-label">ONE CONNECTED LAW ENFORCEMENT PLATFORM</span>
-            <strong>Operational management</strong>
-            <span className="hub-caption">Readiness · accountability · automation</span>
+      <div className="ops-flow">
+        <section className="ops-records" aria-label="Operational records">
+          <p className="ops-eyebrow">01 / DEPARTMENT RECORDS</p>
+          <div className="ops-stream">
+            <span className="ops-stream-icon"><UsersRound size={17} aria-hidden="true" /></span>
+            <div><strong>People & qualifications</strong><span>Officer records · Training · Certifications</span></div>
           </div>
-        </div>
-        <div className="domain-grid">
-          {domains.map(({ icon: Icon, number, title, entries }) => (
-            <section className="domain-card" key={number} aria-label={title}>
-              <div className="domain-heading">
-                <span className="domain-icon"><Icon size={16} aria-hidden="true" /></span>
-                <span className="domain-number">{number}</span>
-                <h3>{title}</h3>
-              </div>
-              <ul className="domain-list">
-                {entries.map(({ label, status }) => (
-                  <li key={label}>
-                    <span>{label}</span>
-                    {status && <small className={status === "Limited rollout" ? "domain-status domain-status-limited" : "domain-status"}>{status}</small>}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+          <div className="ops-stream">
+            <span className="ops-stream-icon"><ShieldCheck size={17} aria-hidden="true" /></span>
+            <div><strong>Equipment & fleet</strong><span>Armory · Range · Equipment · Vehicles · Inspections</span></div>
+          </div>
+          <div className="ops-stream">
+            <span className="ops-stream-icon"><Smartphone size={17} aria-hidden="true" /></span>
+            <div><strong>Field operations</strong><span>Mobile access · QR scanning · Scheduling</span></div>
+          </div>
+        </section>
+        <span className="ops-connector" aria-hidden="true"><ArrowRight size={17} /></span>
+        <section className="ops-engine" aria-label="Automated workflows">
+          <span className="ops-engine-icon"><Workflow size={21} aria-hidden="true" /></span>
+          <p className="ops-eyebrow">02 / DAILY ACTION</p>
+          <h3>Automated workflows</h3>
+          <ul>
+            <li><BellRing size={14} aria-hidden="true" /> Reminders & notifications</li>
+            <li><QrCode size={14} aria-hidden="true" /> Scan-to-record access</li>
+            <li><ClipboardCheck size={14} aria-hidden="true" /> Follow-up & accountability</li>
+          </ul>
+        </section>
+        <span className="ops-connector" aria-hidden="true"><ArrowRight size={17} /></span>
+        <section className="ops-outcomes" aria-label="Readiness and accountability">
+          <p className="ops-eyebrow">03 / OPERATIONAL OUTCOMES</p>
+          <div className="ops-outcome-primary">
+            <BadgeCheck size={19} aria-hidden="true" />
+            <div><strong>Verified readiness</strong><span>Know what needs attention</span></div>
+          </div>
+          <div className="ops-outcome-row"><span>Accountability & audit trails</span><ShieldCheck size={15} aria-hidden="true" /></div>
+          <div className="ops-status-row"><span>Accreditation</span><small className="ops-status ops-status-limited">Limited rollout</small></div>
+          <div className="ops-status-row"><span>Scheduling + AI assistance</span><small className="ops-status">In development</small></div>
+        </section>
       </div>
-      <div className="graphic-footer"><span>OPERATIONS · READINESS · ACCOUNTABILITY</span><span>WEB + MOBILE</span></div>
+      <div className="ops-graph-footer"><span>ONE OPERATIONAL PICTURE</span><span>WEB + MOBILE</span></div>
     </div>
   );
 }
