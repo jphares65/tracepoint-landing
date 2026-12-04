@@ -1,37 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "TracePoint | Operational Accountability",
-  description:
-    "Firearms, training, qualification, and compliance management for law enforcement agencies.",
+  metadataBase: new URL("https://tracepointhq.com"),
+  title: {
+    default: "TracePoint | Operational Management. Verified Readiness.",
+    template: "%s | TracePoint",
+  },
+  description: "The unified operational management platform for law enforcement.",
   applicationName: "TracePoint",
   keywords: [
-    "TracePoint",
-    "law enforcement firearms software",
-    "police firearms management",
-    "firearms qualification tracking",
-    "armory management",
-    "off duty firearms",
-    "range training management",
+    "law enforcement operations software",
+    "police operational readiness",
+    "law enforcement equipment accountability",
+    "police fleet readiness",
+    "firearms and range management",
+    "law enforcement training records",
   ],
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "TracePoint | Operational Accountability",
-    description:
-      "Firearms, training, qualification, and compliance management for law enforcement agencies.",
+    title: "TracePoint | Operational Management. Verified Readiness.",
+    description: "The unified operational management platform for law enforcement.",
     siteName: "TracePoint",
     type: "website",
+    images: ["/brand/TracePoint_Logo_Final_Larger_Descriptor.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TracePoint | Operational Management. Verified Readiness.",
+    description: "The unified operational management platform for law enforcement.",
   },
 };
 
@@ -41,11 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
