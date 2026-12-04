@@ -19,7 +19,6 @@ import {
   RadioTower,
   ShieldCheck,
   UsersRound,
-  Wrench,
 } from "lucide-react";
 
 const signInUrl = "https://tracepoint-amber.vercel.app/login?next=%2F";
@@ -95,20 +94,25 @@ const stages = [
   { label: "Act", note: "Address problems and track follow-up", icon: ArrowDownRight },
 ];
 
-function WorkflowGraphic() {
+function ProductScreen() {
   return (
-    <figure className="workflow-graphic product-shot">
-      <Image
-        src="/mobile-home-demo.svg"
-        alt="TracePoint mobile Home screen with QR scanning and navigation to range operations, fleet, equipment, inventory and firearms, plus a task summary."
-        width={1206}
-        height={1944}
-        priority
-      />
-      <figcaption>
-        <strong>TracePoint Home</strong>
-        <span>Mobile app screen</span>
-      </figcaption>
+    <figure className="product-screen">
+      <div className="product-screen-chrome" aria-hidden="true">
+        <span className="product-window-dots"><i /><i /><i /></span>
+        <span>TRACEPOINT / MY HOME</span>
+        <span className="product-screen-data">SYNTHETIC DEMO DATA</span>
+      </div>
+      <div className="product-screen-image">
+        <Image
+          src="/my-home-demo.jpg"
+          alt="TracePoint desktop web app My Home screen with an inbox, readiness cards, and a priority action queue shown with synthetic Demo PD data."
+          width={1528}
+          height={732}
+          sizes="(max-width: 760px) 100vw, 52vw"
+          preload
+        />
+      </div>
+      <figcaption>TracePoint My Home · Desktop web app · Synthetic demonstration data</figcaption>
     </figure>
   );
 }
@@ -149,7 +153,7 @@ export default function LandingPage() {
               </div>
               <div className="field-note"><span className="note-rule" /><p>In operational use in New Jersey. Designed for law enforcement agencies nationwide.</p></div>
             </div>
-            <WorkflowGraphic />
+            <ProductScreen />
           </div>
           <div className="hero-base"><span>LESS PAPERWORK. MORE TIME FOR POLICE WORK.</span><span>WEB + MOBILE</span></div>
         </section>
