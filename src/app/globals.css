@@ -175,6 +175,8 @@ a { color: inherit; text-decoration: none; }
   .intro-grid, .readiness-layout { gap: 48px; }
 }
 @media (max-width: 760px) {
+  .product-shot figcaption { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .product-shot figcaption span { text-align: left; }
   html { scroll-padding-top: 68px; }
   .section-shell { width: calc(100% - 40px); }
   .nav-shell { width: calc(100% - 36px); height: 69px; }
