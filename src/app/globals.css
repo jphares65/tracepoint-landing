@@ -62,6 +62,21 @@ a { color: inherit; text-decoration: none; }
 .graphic-live { display: inline-flex; align-items: center; gap: 7px; }
 .graphic-live i { width: 6px; height: 6px; border-radius: 50%; background: #51d5bb; box-shadow: 0 0 12px #51d5bb; }
 .graphic-center { position: relative; display: grid; min-height: 335px; place-items: center; }
+.graphic-center.graphic-overview { display: block; min-height: 0; padding: 14px; }
+.hub-card.hub-card-wide { position: relative; z-index: 1; display: flex; width: 100%; height: auto; min-height: 78px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; padding: 13px 16px; border-radius: 9px; text-align: left; }
+.hub-card-wide .hub-icon { width: 38px; height: 38px; flex: 0 0 38px; }
+.hub-copy { display: grid; gap: 3px; }
+.hub-copy .hub-label { margin: 0; color: #77baff; font-size: 7px; letter-spacing: .16em; }
+.hub-copy strong { margin: 0; color: #f3f7fd; font-size: 18px; letter-spacing: -.02em; line-height: 1.1; }
+.hub-copy .hub-caption { margin: 0; color: #a2bad4; font-size: 9px; }
+.domain-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 10px; }
+.domain-card { min-width: 0; min-height: 119px; padding: 11px 12px; border: 1px solid rgba(131,173,218,.2); border-radius: 7px; background: rgba(9,26,45,.84); }
+.domain-heading { display: flex; align-items: center; gap: 7px; color: #75b5f6; }
+.domain-heading h3 { margin: 0; color: #e4edf8; font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+.domain-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.domain-tag { display: inline-flex; max-width: 100%; align-items: center; border: 1px solid rgba(139,173,209,.2); border-radius: 4px; background: rgba(38,65,96,.44); padding: 5px 6px; color: #b8c9dd; font-size: 7px; line-height: 1.2; }
+.domain-tag-status { flex-direction: column; align-items: flex-start; gap: 3px; border-color: rgba(230,184,98,.42); color: #f0d49d; }
+.domain-tag-status small { color: #e4b95f; font-size: 6px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .orbit { position: absolute; width: 286px; height: 286px; border: 1px solid rgba(84,151,222,.2); border-radius: 50%; }
 .orbit-two { width: 204px; height: 204px; border-color: rgba(84,151,222,.26); }
 .hub-card { position: relative; z-index: 1; display: flex; width: 204px; height: 204px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(115,180,255,.36); border-radius: 50%; background: radial-gradient(circle at 48% 34%,#153c67,#0c2138 72%); box-shadow: 0 0 52px rgba(28,111,199,.24),inset 0 0 26px rgba(41,111,184,.13); text-align: center; }
