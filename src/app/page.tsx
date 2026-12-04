@@ -77,8 +77,8 @@ const modules = [
   {
     icon: FileCheck2,
     number: "06",
-    title: "Reporting & accountability",
-    body: "Give supervisors and command staff access to operational reports and records that need attention.",
+    title: "Operational accountability",
+    body: "Give supervisors and command staff a clear view of operational status, responsible personnel and records that need attention.",
   },
 ];
 
@@ -137,7 +137,7 @@ function WorkflowGraphic() {
       title: "Automation & accountability",
       entries: [
         { label: "Automated workflows" },
-        { label: "Operational reporting & audit trails" },
+        { label: "Operational accountability & audit trails" },
         { label: "Accreditation", status: "Limited rollout" },
         { label: "AI-assisted capabilities", status: "In development" },
       ],
